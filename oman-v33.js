@@ -1,7 +1,8 @@
 /* Oman Outlet | 3.3 | Easy Orders */
 (()=>{
 'use strict';
-if(location.hostname!=='kayaegy.myeasyorders.com'||window.__ooStore33)return;
+const storeOrigins = ['https://kayaegy.myeasyorders.com', 'https://oman-ae.com', 'https://www.oman-ae.com'];
+if(!storeOrigins.includes(location.origin)||window.__ooStore33)return;
 window.__ooStore33=true;
 function theme(id,css){
  if(document.getElementById(id))return;
@@ -16,7 +17,7 @@ theme("oman-thanks-33","/* The Easy Orders editor flattens the thank-you note in
 
 (()=>{
 'use strict';
-if(location.hostname!=='kayaegy.myeasyorders.com'||window.__ooShopV3)return;
+if(window.__ooShopV3)return;
 window.__ooShopV3=true;
 const base='https://raghdacanva-maker.github.io/oman-outlet/';
 const q=(s,r=document)=>r.querySelector(s);
@@ -37,7 +38,7 @@ function extra(node){node.setAttribute('data-oo-extra','');return node}
 function home(){
  if(!loadHome){
   loadHome=true;
-  if(!window.__omanOutletSatinV1)load('oman-easyorders.js?v=1',schedule);
+  if(!window.__omanOutletSatinV1)load('oman-easyorders.js?v=2',schedule);
  }
  const root=q('#oman-easyorders-storefront')?.shadowRoot;
  if(!root||q('#oo-card-size',root))return;
@@ -219,6 +220,12 @@ function mobile(){
  b.hidden=!target||target.disabled||innerWidth>850||Math.max(target.getBoundingClientRect().bottom,buy?.getBoundingClientRect().bottom||0)>0||!!q('[role="dialog"],dialog[open],.p_details_container form');
 }
 function update(){
+ if(/^\/thanks\/?$/.test(location.pathname)){
+  // Keep the return link on the same storefront, including saved absolute links.
+  for(const link of by('.thanks_container .thanks_content a[href^="https://"]')){
+   if(storeOrigins.includes(link.origin)&&link.pathname==='/'&&!link.search&&!link.hash)link.setAttribute('href','/');
+  }
+ }
  const k=key(),next=k?q('#product-id'):null;
  if(k!==active||next!==box){cleanup();active=k;box=next}
  document.documentElement.classList.toggle('oo-product',!!k);
@@ -277,7 +284,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 (()=>{
  'use strict';
- if(location.hostname!=='kayaegy.myeasyorders.com'||window.__ooQuickCart31)return;
+ if(window.__ooQuickCart31)return;
  window.__ooQuickCart31=true;
  const dialog='[role="dialog"]';
  const root='.pointer-events-auto > .flex.flex-col,.flex.h-full.flex-col.bg-white';

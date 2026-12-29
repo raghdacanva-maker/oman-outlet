@@ -4,8 +4,8 @@
  */
 (() => {
 'use strict';
-const store = 'https://kayaegy.myeasyorders.com', preview = false;
-if (!preview && location.origin !== store) return;
+const store = location.origin, preview = false;
+if (!preview && !['https://kayaegy.myeasyorders.com', 'https://oman-ae.com', 'https://www.oman-ae.com'].includes(store)) return;
 if (window.__omanOutletSatinV1) return;
 window.__omanOutletSatinV1 = true;
 const base = 'https://raghdacanva-maker.github.io/oman-outlet/';
